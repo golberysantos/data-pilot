@@ -1,13 +1,12 @@
 {
   "versao_esquema": 1,
-  "atualizado_em": "2026-12-30",
+  "atualizado_em": "2026-12-30 10:46:00",
   "projeto": "Data Pilot (desafio DIO)",
   "como_usar": "Fonte oficial do plano. Ler antes de cada sessão e atualizar ao concluir uma tarefa. Arquivo público: não registrar chaves nem dados pessoais.",
   "repositorio": {
-    "url": "https://github.com/golberysantos/pythonhelper",
+    "url": "https://github.com/golberysantos/data-pilot",
     "branch": "main",
-    "pasta": "data-pilot",
-    "fluxo": "Commit em feat/golbery e PR para a main"
+    "fluxo": "Commit em branch e PR para a main"
   },
   "forma_de_trabalho": "Uma tarefa por vez; só avançar após os critérios de aceite passarem.",
   "decisoes": [
@@ -30,6 +29,16 @@
       "data": "2026-12-30",
       "decisao": "Taxa de cancelamento usa concluídos + cancelados; demais métricas só concluídos",
       "motivo": "O cálculo precisa dos cancelados"
+    },
+    {
+      "data": "2026-12-30",
+      "decisao": "Usar repositório próprio data-pilot (substitui a subpasta no pythonhelper)",
+      "motivo": "Projeto publicado em repositório próprio pelo usuário"
+    },
+    {
+      "data": "2026-12-30",
+      "decisao": "No Colab, instalar dependências sem venv",
+      "motivo": "ensurepip falhou ao criar o venv; a máquina do Colab é temporária"
     }
   ],
   "referencia_dos_dados": {
@@ -43,10 +52,9 @@
     "taxa_cancelamento_pct": 41.0
   },
   "em_aberto": [
-    "Confirmar com a DIO se um link de repositório com o projeto em subpasta é aceito",
     "Chat ainda não testado com o OpenRouter real"
   ],
-  "tarefa_atual": 2,
+  "tarefa_atual": 3,
   "tarefas": [
     {
       "id": 1,
@@ -71,30 +79,18 @@
     {
       "id": 2,
       "titulo": "Preparo dos dados",
-      "status": "em_andamento",
+      "status": "concluida",
       "checklist": [
         {
-          "item": "Ambiente virtual e dependências instaladas",
-          "feito": false
-        },
-        {
-          "item": "data_prep.py criado",
-          "feito": false
-        },
-        {
-          "item": "test_data_prep.py passando",
-          "feito": false
-        },
-        {
-          "item": "sales_clean.csv gerado com 500 linhas",
-          "feito": false
+          "item": "data_prep.py publicado; 500 linhas; test_data_prep.py passando",
+          "feito": true
         }
       ]
     },
     {
       "id": 3,
       "titulo": "Métricas e testes",
-      "status": "pendente",
+      "status": "em_andamento",
       "checklist": [
         {
           "item": "Valores iguais à referência",
