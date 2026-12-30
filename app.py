@@ -39,6 +39,9 @@ else:
     if pergunta := st.chat_input("Ex.: qual a receita total?"):
         st.chat_message("user").write(pergunta)
         try:
-            st.chat_message("assistant").text(agent.perguntar(df, pergunta))
+            texto, usadas = agent.perguntar(df, pergunta)
+            st.chat_message("assistant").text(texto)
+            with st.expander("Cálculos executados"):
+                st.json(usadas)
         except Exception as erro:  # fronteira da interface: chave, rede ou limite de uso
             st.error(f"Falha na consulta ({type(erro).__name__}). Confira o .env ou tente de novo.")

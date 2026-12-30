@@ -54,7 +54,7 @@
   "em_aberto": [
     "Chat ainda não testado com o OpenRouter real"
   ],
-  "tarefa_atual": 5,
+  "tarefa_atual": 6,
   "tarefas": [
     {
       "id": 1,
@@ -120,29 +120,42 @@
     {
       "id": 5,
       "titulo": "Chat com OpenRouter",
-      "status": "em_andamento",
+      "status": "concluida",
       "checklist": [
         {
           "item": "agent.py e test_agent.py publicados; 16 testes passando",
-          "feito": false
+          "feito": true
         },
         {
           "item": "chave no .env, fora do Git",
-          "feito": false
+          "feito": true
         },
         {
           "item": "resposta real no chat igual ao painel",
-          "feito": false
+          "feito": true
         }
-      ]
+      ],
+      "observacao": "Chat real respondeu o melhor mês e a pergunta fora do contexto; a receita total será conferida na tarefa 6"
     },
     {
       "id": 6,
       "titulo": "Ferramentas",
-      "status": "pendente",
+      "status": "em_andamento",
       "checklist": [
         {
-          "item": "Modelo chama a função correta; chat bate com o painel",
+          "item": "agent.py, app.py e test_agent.py publicados; testes passando",
+          "feito": false
+        },
+        {
+          "item": "receita total no chat igual ao painel",
+          "feito": false
+        },
+        {
+          "item": "receita de Acessórios chama resumo e bate com o painel",
+          "feito": false
+        },
+        {
+          "item": "pergunta de melhor mês chama receita_por_mes",
           "feito": false
         }
       ]
