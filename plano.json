@@ -54,7 +54,7 @@
   "em_aberto": [
     "Chat ainda não testado com o OpenRouter real"
   ],
-  "tarefa_atual": 3,
+  "tarefa_atual": 4,
   "tarefas": [
     {
       "id": 1,
@@ -90,21 +90,29 @@
     {
       "id": 3,
       "titulo": "Métricas e testes",
-      "status": "em_andamento",
+      "status": "concluida",
       "checklist": [
         {
-          "item": "Valores iguais à referência",
-          "feito": false
+          "item": "Valores iguais à referência; 12 testes passando localmente",
+          "feito": true
         }
       ]
     },
     {
       "id": 4,
       "titulo": "Painel",
-      "status": "pendente",
+      "status": "em_andamento",
       "checklist": [
         {
-          "item": "streamlit run app.py com filtro por categoria",
+          "item": "app.py e test_app.py publicados; 14 testes passando",
+          "feito": false
+        },
+        {
+          "item": "streamlit run app.py com cards, filtro por categoria e receita por mês",
+          "feito": false
+        },
+        {
+          "item": "print do painel salvo para o README",
           "feito": false
         }
       ]
