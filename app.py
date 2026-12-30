@@ -2,6 +2,8 @@
 import pandas as pd
 import plotly.express as px
 import streamlit as st
+from dotenv import load_dotenv
+import agent
 import metrics
 from data_prep import carregar
 
@@ -10,6 +12,7 @@ def brl(valor):
         return "sem dados"
     return "R$ " + f"{valor:,.2f}".translate(str.maketrans(",.", ".,"))
 
+load_dotenv()
 st.set_page_config(page_title="Data Pilot", layout="wide")
 st.title("Data Pilot")
 try:
@@ -32,4 +35,10 @@ if menu == "Painel":
     figura.update_xaxes(type="category")
     st.plotly_chart(figura)
 else:
-    st.info("Em construção (Tarefa 5).")
+    st.caption("Cada pergunta é independente. Confira os valores no painel.")
+    if pergunta := st.chat_input("Ex.: qual a receita total?"):
+        st.chat_message("user").write(pergunta)
+        try:
+            st.chat_message("assistant").text(agent.perguntar(df, pergunta))
+        except Exception as erro:  # fronteira da interface: chave, rede ou limite de uso
+            st.error(f"Falha na consulta ({type(erro).__name__}). Confira o .env ou tente de novo.")
