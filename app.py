@@ -40,7 +40,7 @@ else:
         st.chat_message("user").write(pergunta)
         try:
             texto, usadas = agent.perguntar(df, pergunta)
-            st.chat_message("assistant").text(texto)
+            st.chat_message("assistant").markdown(texto.replace("$", r"\$"))  # evita LaTeX no R$
             with st.expander("Cálculos executados"):
                 st.json(usadas)
         except Exception as erro:  # fronteira da interface: chave, rede ou limite de uso

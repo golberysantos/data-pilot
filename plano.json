@@ -2,7 +2,7 @@
   "versao_esquema": 1,
   "atualizado_em": "2026-12-30 10:46:00",
   "projeto": "Data Pilot (desafio DIO)",
-  "como_usar": "Fonte oficial do plano. Ler antes de cada sessão e atualizar ao concluir uma tarefa. Arquivo público: não registrar chaves nem dados pessoais.",
+  "como_usar": "Fonte única do plano e da documentação. Atualizar ao fim de cada tarefa; README.md, descrição do repositório e texto da DIO são gerados daqui. Arquivo público: sem chaves nem dados pessoais.",
   "repositorio": {
     "url": "https://github.com/golberysantos/data-pilot",
     "branch": "main",
@@ -51,10 +51,8 @@
     "receita_media_por_cliente": 6951.24,
     "taxa_cancelamento_pct": 41.0
   },
-  "em_aberto": [
-    "Chat ainda não testado com o OpenRouter real"
-  ],
-  "tarefa_atual": 6,
+  "em_aberto": [],
+  "tarefa_atual": 7,
   "tarefas": [
     {
       "id": 1,
@@ -140,30 +138,30 @@
     {
       "id": 6,
       "titulo": "Ferramentas",
-      "status": "em_andamento",
+      "status": "concluida",
       "checklist": [
         {
-          "item": "agent.py, app.py e test_agent.py publicados; testes passando",
-          "feito": false
+          "item": "agent.py, app.py e test_agent.py publicados; 21 testes passando localmente",
+          "feito": true
         },
         {
           "item": "receita total no chat igual ao painel",
-          "feito": false
+          "feito": true
         },
         {
           "item": "receita de Acessórios chama resumo e bate com o painel",
-          "feito": false
+          "feito": true
         },
         {
           "item": "pergunta de melhor mês chama receita_por_mes",
-          "feito": false
+          "feito": true
         }
       ]
     },
     {
       "id": 7,
       "titulo": "Melhoria",
-      "status": "pendente",
+      "status": "em_andamento",
       "checklist": [
         {
           "item": "Melhoria escolhida, testada e documentada",
@@ -182,5 +180,97 @@
         }
       ]
     }
-  ]
+  ],
+  "documentacao": {
+    "o_que_faz": "Painel de vendas em Python com chat em português. O Python calcula; a IA escolhe a ferramenta e redige.",
+    "tecnologias": [
+      "Python",
+      "pandas",
+      "Streamlit",
+      "Plotly",
+      "OpenRouter (tool calling)",
+      "pytest"
+    ],
+    "arquivos": {
+      "data_prep.py": "Limpa o sales.csv e grava sales_clean.csv",
+      "metrics.py": "Calcula as métricas",
+      "app.py": "Painel e tela do chat",
+      "agent.py": "Conversa com o modelo e executa ferramentas",
+      "test_*.py": "Testes com pytest e AppTest",
+      "data-pilot.ipynb": "Notebook do Colab"
+    },
+    "fluxo": [
+      "sales.csv -> data_prep.py -> sales_clean.csv",
+      "Painel: app.py -> metrics.py -> cards (Streamlit) e gráfico (Plotly)",
+      "Chat: app.py -> agent.py -> modelo escolhe -> metrics.py calcula -> modelo redige"
+    ],
+    "como_rodar": [
+      "python -m venv .venv",
+      "source .venv/Scripts/activate (Git Bash) ou source .venv/bin/activate (Linux/macOS)",
+      "pip install -r requirements.txt",
+      "cp .env.example .env e preencher OPENROUTER_API_KEY",
+      "python data_prep.py",
+      "python -m pytest -q",
+      "streamlit run app.py"
+    ],
+    "ferramentas": [
+      {
+        "nome": "resumo",
+        "responde": "Totais, médias e cancelamento"
+      },
+      {
+        "nome": "receita_por_mes",
+        "responde": "Evolução, melhor e pior mês"
+      }
+    ],
+    "parametros_das_ferramentas": [
+      "categoria",
+      "data_inicio",
+      "data_fim"
+    ],
+    "melhoria": {
+      "escolha": null,
+      "situacao": "Tarefa 7; o código já tem top_cidades e receita média por cliente, ainda sem decisão"
+    },
+    "problemas_e_solucoes": [
+      {
+        "problema": "venv falhou no Colab (ensurepip)",
+        "solucao": "Instalar sem venv no Colab"
+      },
+      {
+        "problema": "git push no Colab sem credencial",
+        "solucao": "Token em Secrets ou Salvar uma cópia no GitHub"
+      },
+      {
+        "problema": "pytest mostrou 5 testes em vez de 12",
+        "solucao": "Após conferir a pasta local, 12 passaram; causa não confirmada"
+      },
+      {
+        "problema": "Streamlit parou na mensagem de boas-vindas",
+        "solucao": "Primeira execução; o app rodou em seguida"
+      },
+      {
+        "problema": "Respostas do chat mostravam ** literais (st.text)",
+        "solucao": "st.markdown com o cifrão escapado"
+      }
+    ],
+    "limitacoes": [
+      "O modelo pode copiar um número errado",
+      "Cada pergunta é independente, sem histórico",
+      "Modelo gratuito varia e tem limite de uso",
+      "Painel não filtra por período"
+    ],
+    "evidencias": [
+      "docs/painel.png",
+      "21 testes passando localmente",
+      "Chat real (2026-12-30): receita total 653416.96 e Acessórios 149505.11 via resumo; dezembro 85634.82 via receita_por_mes"
+    ],
+    "pendencias_de_evidencia": [
+      "Salvar os três prints do chat em docs/"
+    ],
+    "textos_rascunho": {
+      "descricao_repositorio": "Data Pilot: painel de vendas em Python (pandas, Streamlit, Plotly) com chat em português via OpenRouter. O Python calcula, a IA explica.",
+      "entrega_dio": "Desenvolvi o Data Pilot, um painel de vendas em Python que também responde perguntas em português. Os dados são limpos com pandas, o painel usa Streamlit e Plotly, e no chat o modelo (via OpenRouter) escolhe a função que calcula a resposta. Testei a preparação dos dados, as métricas e a aplicação com pytest."
+    }
+  }
 }
