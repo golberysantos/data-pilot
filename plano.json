@@ -51,10 +51,8 @@
     "receita_media_por_cliente": 6951.24,
     "taxa_cancelamento_pct": 41.0
   },
-  "em_aberto": [
-    "data-pilot.ipynb não tem análise (só o selo do Colab e uma célula vazia): preencher ou remover"
-  ],
-  "tarefa_atual": 8,
+  "em_aberto": [],
+  "tarefa_atual": null,
   "tarefas": [
     {
       "id": 1,
@@ -186,19 +184,15 @@
     {
       "id": 8,
       "titulo": "README e entrega",
-      "status": "em_andamento",
+      "status": "concluida",
       "checklist": [
         {
-          "item": "README.md publicado e conferido no GitHub",
-          "feito": false
+          "item": "README.md publicado",
+          "feito": true
         },
         {
-          "item": "descrição do repositório preenchida",
-          "feito": false
-        },
-        {
-          "item": "entrega enviada na DIO com o link do repositório",
-          "feito": false
+          "item": "entrega na DIO (confirmada pelo usuário em 2026-12-30)",
+          "feito": true
         }
       ]
     }
@@ -295,5 +289,6 @@
       "descricao_repositorio": "Data Pilot: painel de vendas em Python (pandas, Streamlit, Plotly) com chat em português via OpenRouter. O Python calcula, a IA explica.",
       "entrega_dio": "Desenvolvi o Data Pilot, um painel de vendas em Python que também responde perguntas em português. Os dados são limpos com pandas e o painel, em Streamlit e Plotly, mostra receita, pedidos, ticket médio, receita por mês e o top 5 de cidades. No chat, o modelo (via OpenRouter) escolhe a função e o Python calcula o resultado. Como melhoria, escolhi o top 5 de cidades. Validei o projeto com testes em pytest e perguntas reais no chat."
     }
-  }
+  },
+  "situacao": "projeto entregue"
 }
