@@ -28,3 +28,7 @@ def test_interrompe_laco_de_ferramentas():
                                        ("resumo", '{"categoria": "Pets"}')])
 def test_chamada_invalida_vira_erro(nome, args):
     assert "erro" in agent.executar(carregar(), nome, args)
+
+def test_ferramenta_top_cidades_esta_disponivel():
+    assert "top_cidades" in [t["function"]["name"] for t in agent.TOOLS]
+    assert len(agent.executar(carregar(), "top_cidades", "{}")) == 5

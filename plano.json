@@ -164,7 +164,19 @@
       "status": "em_andamento",
       "checklist": [
         {
-          "item": "Melhoria escolhida, testada e documentada",
+          "item": "código e testes publicados; 24 testes passando",
+          "feito": false
+        },
+        {
+          "item": "gráfico top 5 no painel",
+          "feito": false
+        },
+        {
+          "item": "chat chama top_cidades e bate com o painel",
+          "feito": false
+        },
+        {
+          "item": "prints em docs/",
           "feito": false
         }
       ]
@@ -221,6 +233,10 @@
       {
         "nome": "receita_por_mes",
         "responde": "Evolução, melhor e pior mês"
+      },
+      {
+        "nome": "top_cidades",
+        "responde": "Cidades que mais vendem"
       }
     ],
     "parametros_das_ferramentas": [
@@ -229,8 +245,8 @@
       "data_fim"
     ],
     "melhoria": {
-      "escolha": null,
-      "situacao": "Tarefa 7; o código já tem top_cidades e receita média por cliente, ainda sem decisão"
+      "escolha": "Top 5 cidades por receita",
+      "situacao": "em validação"
     },
     "problemas_e_solucoes": [
       {

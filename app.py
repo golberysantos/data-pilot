@@ -34,6 +34,8 @@ if menu == "Painel":
     figura = px.bar(mensal, x="Mês", y="Receita", title="Receita por mês")
     figura.update_xaxes(type="category")
     st.plotly_chart(figura)
+    cidades = pd.DataFrame(metrics.top_cidades(df, **filtro).items(), columns=["Cidade", "Receita"])
+    st.plotly_chart(px.bar(cidades, x="Cidade", y="Receita", title="Top 5 cidades por receita"))
 else:
     st.caption("Cada pergunta é independente. Confira os valores no painel.")
     if pergunta := st.chat_input("Ex.: qual a receita total?"):

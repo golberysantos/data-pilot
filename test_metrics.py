@@ -34,3 +34,12 @@ def test_base_real_bate_com_a_referencia():
         "receita": 653416.96, "pedidos": 295, "clientes_unicos": 94, "ticket_medio": 2214.97,
         "receita_media_por_cliente": 6951.24, "taxa_cancelamento_pct": 41.0}
     assert sum(metrics.receita_por_mes(real).values()) == pytest.approx(653416.96)
+
+def test_top_cidades_ignora_cancelados_e_ordena(df):
+    assert list(metrics.top_cidades(df).items()) == [("Belém", 1000.0), ("Manaus", 21.0)]
+
+def test_top_cidades_na_base_real():
+    real = limpar(pd.read_csv("sales.csv", dtype=str))
+    assert list(metrics.top_cidades(real).items()) == [
+        ("Porto Alegre", 74048.64), ("Salvador", 67157.95), ("Brasília", 62762.63),
+        ("Rio de Janeiro", 60964.74), ("Fortaleza", 60066.19)]

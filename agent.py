@@ -10,6 +10,7 @@ FERRAMENTAS = {
     "resumo": (metrics.resumo, "Totais de um período e/ou categoria: receita, pedidos concluídos, ticket médio, "
                "clientes únicos, receita média por cliente e taxa de cancelamento."),
     "receita_por_mes": (metrics.receita_por_mes, "Receita mês a mês. Use para evolução, melhor ou pior mês."),
+    "top_cidades": (metrics.top_cidades, "Ranking das 5 cidades com maior receita. Use para saber quais cidades mais vendem."),
 }
 PARAMS = {"type": "object", "additionalProperties": False, "properties": {
     "categoria": {"type": "string"},
