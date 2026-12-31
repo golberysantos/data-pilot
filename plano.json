@@ -51,8 +51,10 @@
     "receita_media_por_cliente": 6951.24,
     "taxa_cancelamento_pct": 41.0
   },
-  "em_aberto": [],
-  "tarefa_atual": 7,
+  "em_aberto": [
+    "data-pilot.ipynb não tem análise (só o selo do Colab e uma célula vazia): preencher ou remover"
+  ],
+  "tarefa_atual": 8,
   "tarefas": [
     {
       "id": 1,
@@ -161,33 +163,41 @@
     {
       "id": 7,
       "titulo": "Melhoria",
-      "status": "em_andamento",
+      "status": "concluida",
       "checklist": [
         {
           "item": "código e testes publicados; 24 testes passando",
-          "feito": false
+          "feito": true
         },
         {
           "item": "gráfico top 5 no painel",
-          "feito": false
+          "feito": true
         },
         {
           "item": "chat chama top_cidades e bate com o painel",
-          "feito": false
+          "feito": true
         },
         {
           "item": "prints em docs/",
-          "feito": false
+          "feito": true
         }
       ]
     },
     {
       "id": 8,
       "titulo": "README e entrega",
-      "status": "pendente",
+      "status": "em_andamento",
       "checklist": [
         {
-          "item": "Instalação, ferramentas, prints e link enviado",
+          "item": "README.md publicado e conferido no GitHub",
+          "feito": false
+        },
+        {
+          "item": "descrição do repositório preenchida",
+          "feito": false
+        },
+        {
+          "item": "entrega enviada na DIO com o link do repositório",
           "feito": false
         }
       ]
@@ -208,8 +218,7 @@
       "metrics.py": "Calcula as métricas",
       "app.py": "Painel e tela do chat",
       "agent.py": "Conversa com o modelo e executa ferramentas",
-      "test_*.py": "Testes com pytest e AppTest",
-      "data-pilot.ipynb": "Notebook do Colab"
+      "test_*.py": "Testes com pytest e AppTest"
     },
     "fluxo": [
       "sales.csv -> data_prep.py -> sales_clean.csv",
@@ -246,7 +255,7 @@
     ],
     "melhoria": {
       "escolha": "Top 5 cidades por receita",
-      "situacao": "em validação"
+      "situacao": "concluída e validada no painel e no chat"
     },
     "problemas_e_solucoes": [
       {
@@ -277,16 +286,14 @@
       "Painel não filtra por período"
     ],
     "evidencias": [
+      "24 testes passando",
       "docs/painel.png",
-      "21 testes passando localmente",
-      "Chat real (2026-12-30): receita total 653416.96 e Acessórios 149505.11 via resumo; dezembro 85634.82 via receita_por_mes"
+      "docs/q1.png a docs/q4.png"
     ],
-    "pendencias_de_evidencia": [
-      "Salvar os três prints do chat em docs/"
-    ],
+    "pendencias_de_evidencia": [],
     "textos_rascunho": {
       "descricao_repositorio": "Data Pilot: painel de vendas em Python (pandas, Streamlit, Plotly) com chat em português via OpenRouter. O Python calcula, a IA explica.",
-      "entrega_dio": "Desenvolvi o Data Pilot, um painel de vendas em Python que também responde perguntas em português. Os dados são limpos com pandas, o painel usa Streamlit e Plotly, e no chat o modelo (via OpenRouter) escolhe a função que calcula a resposta. Testei a preparação dos dados, as métricas e a aplicação com pytest."
+      "entrega_dio": "Desenvolvi o Data Pilot, um painel de vendas em Python que também responde perguntas em português. Os dados são limpos com pandas e o painel, em Streamlit e Plotly, mostra receita, pedidos, ticket médio, receita por mês e o top 5 de cidades. No chat, o modelo (via OpenRouter) escolhe a função e o Python calcula o resultado. Como melhoria, escolhi o top 5 de cidades. Validei o projeto com testes em pytest e perguntas reais no chat."
     }
   }
 }
