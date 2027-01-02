@@ -42,7 +42,7 @@
     }
   ],
   "referencia_dos_dados": {
-    "origem": "https://github.com/namaca/data-pilot/blob/main/data/sales.csv",
+    "origem": "https://github.com/golberysantos/data-pilot/blob/main/sales.csv",
     "linhas": 500,
     "receita": 653416.96,
     "pedidos_concluidos": 295,
